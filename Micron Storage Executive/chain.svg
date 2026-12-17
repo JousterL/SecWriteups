@@ -1,41 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050" role="img" aria-labelledby="title desc">
-  <title id="title">Crucial Storage Executive Wicket deserialization elevation attack</title>
+  <title id="title">Micron Storage Executive Wicket deserialization elevation attack</title>
   <desc id="desc">A six-step flow showing an unprivileged user creating two Wicket pages, evicting page zero from the session cache, replacing its writable serialized page window with a Groovy gadget, requesting a saved callback, and obtaining administrator-level command execution that creates a file directly under C:\Windows.</desc>
   <defs>
     <style>
-      .title { font: 700 34px "Segoe UI", Arial, sans-serif; fill: #172033; }
-      .subtitle { font: 400 17px "Segoe UI", Arial, sans-serif; fill: #566176; }
-      .lane-title { font: 700 20px "Segoe UI", Arial, sans-serif; fill: #172033; }
-      .lane-sub { font: 400 14px "Segoe UI", Arial, sans-serif; fill: #667187; }
+      .title { font: 700 34px "Segoe UI", Arial, sans-serif; fill: #e6edf3; }
+      .subtitle { font: 400 17px "Segoe UI", Arial, sans-serif; fill: #8b949e; }
+      .lane-title { font: 700 20px "Segoe UI", Arial, sans-serif; fill: #e6edf3; }
+      .lane-sub { font: 400 14px "Segoe UI", Arial, sans-serif; fill: #8b949e; }
       .step-num { font: 700 17px "Segoe UI", Arial, sans-serif; fill: #ffffff; text-anchor: middle; dominant-baseline: middle; }
-      .step-title { font: 700 18px "Segoe UI", Arial, sans-serif; fill: #172033; }
-      .body { font: 400 15px "Segoe UI", Arial, sans-serif; fill: #344057; }
-      .code { font: 600 14px Consolas, "Courier New", monospace; fill: #1f2a44; }
-      .tiny { font: 400 13px "Segoe UI", Arial, sans-serif; fill: #5c687d; }
-      .proof { font: 700 16px "Segoe UI", Arial, sans-serif; fill: #0f5132; }
-      .boundary { font: 700 13px "Segoe UI", Arial, sans-serif; fill: #a33a3a; letter-spacing: 1px; }
-      .arrow-label { font: 600 13px "Segoe UI", Arial, sans-serif; fill: #4b5870; }
+      .step-title { font: 700 18px "Segoe UI", Arial, sans-serif; fill: #e6edf3; }
+      .body { font: 400 15px "Segoe UI", Arial, sans-serif; fill: #c9d1d9; }
+      .code { font: 600 14px Consolas, "Courier New", monospace; fill: #e6edf3; }
+      .code-amber { font: 600 14px Consolas, "Courier New", monospace; fill: #f0d98c; }
+      .code-pink { font: 600 14px Consolas, "Courier New", monospace; fill: #f3c7c7; }
+      .tiny { font: 400 13px "Segoe UI", Arial, sans-serif; fill: #8b949e; }
+      .proof { font: 700 16px "Segoe UI", Arial, sans-serif; fill: #7ee2a8; }
+      .boundary { font: 700 13px "Segoe UI", Arial, sans-serif; fill: #f85149; letter-spacing: 1px; }
+      .arrow-label { font: 600 13px "Segoe UI", Arial, sans-serif; fill: #a5b1c2; }
     </style>
     <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#172033" flood-opacity="0.13"/>
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000000" flood-opacity="0.45"/>
     </filter>
     <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2f6fed"/>
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#58a6ff"/>
     </marker>
     <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#c94343"/>
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f85149"/>
     </marker>
   </defs>
 
-  <rect width="1600" height="1050" fill="#f7f9fc"/>
+  <rect width="1600" height="1050" fill="#0d1117"/>
+  <rect x="1" y="1" width="1598" height="1048" fill="none" stroke="#30363d" stroke-width="2"/>
 
   <text x="70" y="62" class="title">Wicket page-store deserialization → administrator code execution</text>
-  <text x="70" y="93" class="subtitle">Crucial Storage Executive 11.11.112025.00 · confirmed local Medium-to-High integrity elevation path</text>
+  <text x="70" y="93" class="subtitle">Micron Storage Executive (Crucial Storage Executive) 11.11.112025.00 · confirmed local Medium-to-High integrity elevation path</text>
 
   <!-- Lanes -->
-  <rect x="60" y="130" width="430" height="775" rx="18" fill="#edf4ff" stroke="#bed2f7" stroke-width="2"/>
-  <rect x="515" y="130" width="535" height="775" rx="18" fill="#fff8e9" stroke="#efd49b" stroke-width="2"/>
-  <rect x="1075" y="130" width="465" height="775" rx="18" fill="#f0fbf5" stroke="#b9dfca" stroke-width="2"/>
+  <rect x="60" y="130" width="430" height="775" rx="18" fill="#101b2c" stroke="#1f4377" stroke-width="2"/>
+  <rect x="515" y="130" width="535" height="775" rx="18" fill="#1c1910" stroke="#54451b" stroke-width="2"/>
+  <rect x="1075" y="130" width="465" height="775" rx="18" fill="#0e1e16" stroke="#1f4d36" stroke-width="2"/>
 
   <text x="88" y="170" class="lane-title">Medium-integrity attacker</text>
   <text x="88" y="193" class="lane-sub">Unprivileged user</text>
@@ -45,100 +48,103 @@
   <text x="1103" y="193" class="lane-sub">javaw.exe · administrator · loopback HTTP :8081</text>
 
   <!-- Trust boundary -->
-  <line x1="1062" y1="130" x2="1062" y2="905" stroke="#c94343" stroke-width="3" stroke-dasharray="10 9"/>
-  <rect x="968" y="214" width="188" height="25" rx="12" fill="#f7f9fc"/>
+  <line x1="1062" y1="130" x2="1062" y2="905" stroke="#f85149" stroke-width="3" stroke-dasharray="10 9"/>
+  <rect x="968" y="214" width="188" height="25" rx="12" fill="#0d1117"/>
   <text x="1062" y="232" class="boundary" text-anchor="middle">PRIVILEGE BOUNDARY</text>
 
   <!-- Step 1 -->
-  <rect x="90" y="240" width="365" height="125" rx="14" fill="#ffffff" filter="url(#shadow)"/>
-  <circle cx="120" cy="273" r="19" fill="#2f6fed"/>
+  <rect x="90" y="240" width="365" height="125" rx="14" fill="#161b22" stroke="#30363d" filter="url(#shadow)"/>
+  <circle cx="120" cy="273" r="19" fill="#388bfd"/>
   <text x="120" y="273" class="step-num">1</text>
   <text x="151" y="279" class="step-title">Create page 0</text>
   <text x="112" y="310" class="body">Anonymous GET creates a fresh stateful page</text>
   <text x="112" y="337" class="code">GET /storageexecutive/gui/sysinfo</text>
 
-  <line x1="455" y1="303" x2="545" y2="303" stroke="#2f6fed" stroke-width="3" marker-end="url(#arrow-blue)"/>
+  <line x1="455" y1="303" x2="545" y2="303" stroke="#58a6ff" stroke-width="3" marker-end="url(#arrow-blue)"/>
   <text x="500" y="289" class="arrow-label" text-anchor="middle">serialize</text>
 
-  <rect x="550" y="240" width="450" height="125" rx="14" fill="#ffffff" filter="url(#shadow)"/>
+  <rect x="550" y="240" width="450" height="125" rx="14" fill="#161b22" stroke="#30363d" filter="url(#shadow)"/>
   <text x="575" y="270" class="step-title">Page window 0</text>
-  <rect x="575" y="290" width="395" height="44" rx="7" fill="#dce9ff" stroke="#7ca3ee"/>
-  <text x="592" y="317" class="code">offset 0 · length 30,521 · AC ED 00 05 …</text>
+  <rect x="575" y="290" width="395" height="44" rx="7" fill="#12233d" stroke="#2b5aa8"/>
+  <text x="592" y="317" class="code">offset 0 · length 30,766 · AC ED 00 05 …</text>
   <text x="575" y="352" class="tiny">Contains application key “gui” followed by SystemInfoPage</text>
 
   <!-- Step 2 -->
-  <rect x="90" y="405" width="365" height="135" rx="14" fill="#ffffff" filter="url(#shadow)"/>
-  <circle cx="120" cy="438" r="19" fill="#2f6fed"/>
+  <rect x="90" y="405" width="365" height="135" rx="14" fill="#161b22" stroke="#30363d" filter="url(#shadow)"/>
+  <circle cx="120" cy="438" r="19" fill="#388bfd"/>
   <text x="120" y="438" class="step-num">2</text>
   <text x="151" y="444" class="step-title">Create page 1</text>
   <text x="112" y="475" class="body">A second independent request makes page 1</text>
   <text x="112" y="501" class="body">the active request/session page.</text>
   <text x="112" y="524" class="code">GET /storageexecutive/gui/sysinfo</text>
 
-  <line x1="455" y1="472" x2="545" y2="472" stroke="#2f6fed" stroke-width="3" marker-end="url(#arrow-blue)"/>
+  <line x1="455" y1="472" x2="545" y2="472" stroke="#58a6ff" stroke-width="3" marker-end="url(#arrow-blue)"/>
   <text x="500" y="458" class="arrow-label" text-anchor="middle">append</text>
 
-  <rect x="550" y="405" width="450" height="135" rx="14" fill="#ffffff" filter="url(#shadow)"/>
+  <rect x="550" y="405" width="450" height="135" rx="14" fill="#161b22" stroke="#30363d" filter="url(#shadow)"/>
   <text x="575" y="435" class="step-title">Cache eviction condition</text>
-  <rect x="575" y="454" width="395" height="39" rx="7" fill="#ffe9af" stroke="#dda923"/>
-  <text x="592" y="479" class="code">page 1 @ offset 30,521</text>
+  <rect x="575" y="454" width="395" height="39" rx="7" fill="#2b2410" stroke="#8a6d1f"/>
+  <text x="592" y="479" class="code-amber">page 1 @ offset 30,766</text>
   <text x="575" y="518" class="body">Page 0 remains on disk but is no longer the active cached page.</text>
 
   <!-- Step 3 -->
-  <rect x="90" y="580" width="365" height="150" rx="14" fill="#ffffff" filter="url(#shadow)"/>
-  <circle cx="120" cy="613" r="19" fill="#c94343"/>
+  <rect x="90" y="580" width="365" height="150" rx="14" fill="#161b22" stroke="#30363d" filter="url(#shadow)"/>
+  <circle cx="120" cy="613" r="19" fill="#e5534b"/>
   <text x="120" y="613" class="step-num">3</text>
   <text x="151" y="619" class="step-title">Replace page-0 bytes</text>
   <text x="112" y="651" class="body">Medium-integrity file write replaces only</text>
   <text x="112" y="675" class="body">the first serialized page window.</text>
-  <text x="112" y="704" class="code">“gui” + Groovy gadget (1,000 bytes)</text>
+  <text x="112" y="704" class="code">“gui” + Groovy gadget (995 bytes)</text>
 
-  <line x1="455" y1="655" x2="545" y2="655" stroke="#c94343" stroke-width="4" marker-end="url(#arrow-red)"/>
+  <line x1="455" y1="655" x2="545" y2="655" stroke="#f85149" stroke-width="4" marker-end="url(#arrow-red)"/>
   <text x="500" y="640" class="arrow-label" text-anchor="middle">overwrite</text>
 
-  <rect x="550" y="580" width="450" height="150" rx="14" fill="#fff2f2" stroke="#e9a6a6" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="550" y="580" width="450" height="150" rx="14" fill="#241416" stroke="#7a2f2f" stroke-width="2" filter="url(#shadow)"/>
   <text x="575" y="612" class="step-title">Malicious page window 0</text>
-  <rect x="575" y="627" width="395" height="94" rx="7" fill="#ffdcdc" stroke="#d66a6a"/>
-  <text x="592" y="646" class="code">AnnotationInvocationHandler.readObject()</text>
-  <text x="592" y="664" class="code">→ Proxy(Map).entrySet()</text>
-  <text x="592" y="682" class="code">→ ConvertedClosure.invokeCustom()</text>
-  <text x="592" y="700" class="code">→ MethodClosure("execute")</text>
-  <text x="592" y="718" class="code">→ ProcessGroovyMethods.execute() → cmd.exe</text>
+  <rect x="575" y="627" width="395" height="94" rx="7" fill="#331a1c" stroke="#a13c3c"/>
+  <text x="592" y="646" class="code-pink">AnnotationInvocationHandler.readObject()</text>
+  <text x="592" y="664" class="code-pink">→ Proxy(Map).entrySet()</text>
+  <text x="592" y="682" class="code-pink">→ ConvertedClosure.invokeCustom()</text>
+  <text x="592" y="700" class="code-pink">→ MethodClosure("execute")</text>
+  <text x="592" y="718" class="code-pink">→ ProcessGroovyMethods.execute() → cmd.exe</text>
 
   <!-- Step 4 -->
-  <rect x="90" y="770" width="365" height="105" rx="14" fill="#ffffff" filter="url(#shadow)"/>
-  <circle cx="120" cy="803" r="19" fill="#c94343"/>
+  <rect x="90" y="770" width="365" height="105" rx="14" fill="#161b22" stroke="#30363d" filter="url(#shadow)"/>
+  <circle cx="120" cy="803" r="19" fill="#e5534b"/>
   <text x="120" y="803" class="step-num">4</text>
   <text x="151" y="809" class="step-title">Request saved page-0 callback</text>
   <text x="112" y="841" class="body">The URL references page 0, forcing a disk load.</text>
 
-  <path d="M 455 822 C 720 822, 875 822, 1095 675" fill="none" stroke="#c94343" stroke-width="4" marker-end="url(#arrow-red)"/>
-  <text x="760" y="807" class="arrow-label" text-anchor="middle">anonymous callback request</text>
+  <path d="M 455 822 C 720 822, 875 822, 1095 675" fill="none" stroke="#f85149" stroke-width="4" marker-end="url(#arrow-red)"/>
+  <rect x="664" y="790" width="192" height="20" rx="5" fill="#1c1910"/>
+  <text x="760" y="805" class="arrow-label" text-anchor="middle">anonymous callback request</text>
 
   <!-- Elevated processing -->
-  <rect x="1105" y="275" width="405" height="145" rx="14" fill="#ffffff" filter="url(#shadow)"/>
-  <circle cx="1137" cy="308" r="19" fill="#c94343"/>
+  <rect x="1105" y="275" width="405" height="145" rx="14" fill="#161b22" stroke="#30363d" filter="url(#shadow)"/>
+  <circle cx="1137" cy="308" r="19" fill="#e5534b"/>
   <text x="1137" y="308" class="step-num">5</text>
   <text x="1168" y="314" class="step-title">DiskDataStore loads page 0</text>
   <text x="1128" y="347" class="body">JavaSerializer reads “gui”, then calls</text>
   <text x="1128" y="372" class="code">ObjectInputStream.readObject()</text>
   <text x="1128" y="400" class="body">The gadget executes before Wicket can reject the object.</text>
 
-  <path d="M 1000 655 C 1065 655, 1080 620, 1105 420" fill="none" stroke="#c94343" stroke-width="4" marker-end="url(#arrow-red)"/>
+  <path d="M 1000 655 C 1065 655, 1080 620, 1105 420" fill="none" stroke="#f85149" stroke-width="4" marker-end="url(#arrow-red)"/>
+  <rect x="1047" y="596" width="86" height="18" rx="4" fill="#0d1117" transform="rotate(-76 1051 611)"/>
   <text x="1051" y="611" class="arrow-label" transform="rotate(-76 1051 611)">deserialize</text>
 
-  <rect x="1105" y="470" width="405" height="220" rx="14" fill="#ffffff" filter="url(#shadow)"/>
-  <circle cx="1137" cy="503" r="19" fill="#25865b"/>
+  <rect x="1105" y="470" width="405" height="220" rx="14" fill="#161b22" stroke="#30363d" filter="url(#shadow)"/>
+  <circle cx="1137" cy="503" r="19" fill="#2ea043"/>
   <text x="1137" y="503" class="step-num">6</text>
   <text x="1168" y="509" class="step-title">Command runs at High integrity</text>
   <text x="1128" y="544" class="code">cmd.exe /c whoami /all &gt;</text>
-  <text x="1128" y="568" class="code">C:\Windows\cse_serialization_poc.txt</text>
-  <rect x="1128" y="591" width="358" height="70" rx="8" fill="#dff5e8" stroke="#69b78b"/>
+  <text x="1128" y="568" class="code">C:\Windows\proof.txt</text>
+  <rect x="1128" y="591" width="358" height="70" rx="8" fill="#10261a" stroke="#2e7d4f"/>
   <text x="1145" y="618" class="proof">Privileged operation demonstrated</text>
   <text x="1145" y="644" class="body">Created a new file directly under C:\Windows</text>
 
   <!-- Key takeaway -->
-  <rect x="60" y="935" width="1480" height="80" rx="14" fill="#172033"/>
-  <text x="90" y="968" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Root cause</text>
-  <text x="90" y="996" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#dce6f7">Privileged Java deserialization consumes page-state bytes writable by a Medium-integrity process; cache eviction makes the attacker-controlled window reachable on demand.</text>
+  <rect x="60" y="935" width="1480" height="80" rx="14" fill="#161b22" stroke="#30363d"/>
+  <rect x="60" y="935" width="6" height="80" rx="3" fill="#58a6ff"/>
+  <text x="90" y="968" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#e6edf3">Root cause</text>
+  <text x="90" y="996" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#b1bac4">Privileged Java deserialization consumes page-state bytes writable by a Medium-integrity process; cache eviction makes the attacker-controlled window reachable on demand.</text>
 </svg>
