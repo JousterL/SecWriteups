@@ -89,7 +89,7 @@ MAGIC_OFFSETS=0,30766
 
 Two windows, two `AC ED 00 05` headers. Page 0 at offset 0 will now fault to disk on read.
 
-## Deservialization Gadget
+## Deserialization Gadget
 
 Groovy 2.2.1 ships in `lib\groovy-all.jar` and is on the application's classpath, which makes it a convenient gadget source. The chain is the classic one:
 
