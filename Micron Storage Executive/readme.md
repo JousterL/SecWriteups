@@ -4,7 +4,7 @@ Micron Storage Executive/Crucial Storage Executive is the management utility for
 
 While experimenting with AI-driven security assessments, it was determined that a local unprivileged process can make the elevated application deserialize attacker-controlled data and hand back administrator-level command execution.
 
-The interesting part is that the application creates a temporary file that it later deserializes *as an administrator*.
+TL;DR - The application creates a temporary file that it later deserializes *as an administrator*.
 
 # Credit
 
@@ -25,7 +25,7 @@ Version under test was `11.11.112025.00`, installed to `C:\Program Files\Crucial
 <requestedExecutionLevel level="requireAdministrator" uiAccess="false" />
 ```
 
-So everything below runs elevated. The application then starts an embedded Jetty server on loopback and hands the GUI to it. `conf\gui.properties` pins the port:
+Everything below runs elevated. The application then starts an embedded Jetty server on loopback and hands the GUI to it. `conf\gui.properties` pins the port:
 
 ```
 jetty.port=8081
@@ -39,7 +39,7 @@ Set-Cookie: JSESSIONID=node0...node0;Path=/
 Server: Jetty(9.4.15.v20190215)
 ```
 
-The kicker... the application writes its page state to disk.
+Behind the scenes, however, the application writes its page state to disk.
 
 ## The Vulnerability
 
@@ -77,7 +77,7 @@ No integrity tag, no deserialization filter, no version check. Whatever is in th
 
 ## Caching
 
-The obvious next step is to overwrite the page window and reload it, but a naive attempt at this will fail. Wicket keeps recently used pages in memory, so asking for the page you just modified gets you the cached object and your bytes are never read.
+The obvious next step is to overwrite the page window and reload it, but a naive attempt at this will fail. Wicket keeps recently used pages in memory, so asking for the page that was modified gets a cached object and the payload bytes are never read.
 
 The proper trigger is to make the application go back to disk. Each session's page store holds windows for multiple pages, and requesting a second page in the same session pushes the first one out of the in-memory cache:
 
@@ -87,11 +87,11 @@ PAGE0_LEN=30766   PAGE1_OFFSET=30766   FILE_LEN=61532
 MAGIC_OFFSETS=0,30766
 ```
 
-Two windows, two `AC ED 00 05` headers. Page 0 at offset 0 will now fault to disk on read.
+Two windows, each with `AC ED 00 05` headers. Page 0 at offset 0 will now fault to disk on read.
 
 ## Deserialization Gadget
 
-Groovy 2.2.1 ships in `lib\groovy-all.jar` and is on the application's classpath, which makes it a convenient gadget source. The chain is the classic one:
+Groovy 2.2.1 ships in `lib\groovy-all.jar` and is on the application's classpath, which makes it a convenient gadget source. The chain is a classic one:
 
 ```
 AnnotationInvocationHandler.readObject()
@@ -102,7 +102,7 @@ AnnotationInvocationHandler.readObject()
           -> cmd.exe
 ```
 
-Serializing it is easy if you generate the payload with the same runtime the application uses. The bundled JRE has `jjs`, so a short Nashorn script builds the object graph and writes it out, with the Wicket application key first (Groovy is loaded from a `URLClassLoader` in the real generator; trimmed here for readability):
+Serializing it is easy if the payload is generated with the same runtime the application uses. The bundled JRE has `jjs`, so a short Nashorn script builds the object graph and writes it out, with the Wicket application key first (Groovy is loaded from a `URLClassLoader` in the real generator; trimmed here for readability):
 
 ```javascript
 var methodClosure = new MethodClosure("cmd.exe /c whoami /all>C:\\Windows\\proof.txt", "execute");
@@ -122,9 +122,9 @@ The result is a 995-byte stream that fits comfortably inside a 30 KB page window
 
 ## Exploit
 
-The rest is plumbing:
+Triggering the exploit is fairly straightforward:
 
-1. Open a fresh session and request `sysinfo` — this creates page 0 and gives you the About callback URL for that page.
+1. Open a fresh session and request `sysinfo` — this creates page 0 and returns the About callback URL for that page.
 2. Request `sysinfo` again — this creates page 1 and evicts page 0 from the cache.
 3. Overwrite the first `AC ED 00 05` window with the payload, leaving the rest of the file alone.
 4. Request the About callback captured in step 1.
@@ -135,22 +135,22 @@ http://127.0.0.1:8081/storageexecutive/gui/;jsessionid=<session>.node0?0-1.-head
 
 The request returns `200`, and the application rewrites page 0 afterwards, confirming that it loaded and restored the page.
 
-Note that you can also drive these calls through the UI by navigating to System Information in the GUI, then to another page.
+Note that these calls can also be driven through normal UI interaction, via navigating to System Information in the GUI, then to another page.
 
-The payload will run `whoami /all` into `C:\Windows\proof.txt`. The file is created by the elevated process, so it's owned by `BUILTIN\Administrators`, and the output tells you everything:
+The payload will run `whoami /all` into `C:\Windows\proof.txt`. The file is created by the elevated process, so it's owned by `BUILTIN\Administrators`:
 
 ```
 Mandatory Label\High Mandatory Level    Label    S-1-16-12288
 ```
 
-The shell that fired the request was `S-1-16-8192` (Medium). The same shell could not create a file in `C:\Windows` directly:
+The shell that fired the request was `S-1-16-8192` (Medium). The same shell would not be able to create a file in `C:\Windows` directly:
 
 ```
 $ echo test > /c/Windows/proof.txt
 bash: /c/Windows/proof.txt: Permission denied
 ```
 
-The page store is restored byte-for-byte afterwards, with the SHA-256 matching the pre-injection copy, and the application stayed healthy (`HTTP 250`, body `MSE ALIVE`). No drive operations were invoked at any point — the exploit only writes a page window and asks the application to read it.
+The page store is restored byte-for-byte afterwards, with the SHA-256 matching the pre-injection copy, and the application behaves as though nothing untoward hapened (`HTTP 250`, body `MSE ALIVE`). The exploit does not depend on drive operations being triggered... it writes a page window and asks the application to read it.
 
 ## Patch
 
